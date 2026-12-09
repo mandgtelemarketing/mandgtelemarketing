@@ -25,7 +25,7 @@ export async function renderOg() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          <div style={{ display: 'flex', width: 120, height: 120, borderRadius: 60, background: '#fff', overflow: 'hidden' }}>
+          <div style={{ display: 'flex', width: 120, height: 120 }}>
             <img src={src} width={120} height={120} alt="" />
           </div>
           <div style={{ fontSize: 40, fontWeight: 800 }}>M&amp;G Telemarketing</div>
