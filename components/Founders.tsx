@@ -1,11 +1,14 @@
-import { FOUNDERS_VIDEO, ORIGIN_STORY } from '@/lib/site'
+import Image from 'next/image'
+import { FOUNDERS_PHOTOS, FOUNDERS_VIDEO, ORIGIN_STORY } from '@/lib/site'
 
-/** The founders' monitor: their video when it exists, a clear "coming soon" card until then. */
+/** The founders' monitor: their video when it exists, else their headshots, else a "coming soon" card. */
 function Monitor() {
   return (
     <div className="rounded-[18px] bg-[linear-gradient(160deg,#1d3f68,#0f2440_55%,#071426)] p-3 shadow-[0_30px_60px_rgb(0_0_0/0.55)] sm:p-4">
       <div className="panel-inset rounded-[10px] p-2 sm:p-3">
-        <div className="relative aspect-video overflow-hidden rounded-[6px] bg-[#05070b]">
+        <div
+          className={`relative overflow-hidden rounded-[6px] bg-[#05070b] ${!FOUNDERS_VIDEO && FOUNDERS_PHOTOS.length > 0 ? '' : 'aspect-video'}`}
+        >
           {FOUNDERS_VIDEO ? (
             <video
               className="h-full w-full object-cover"
@@ -17,6 +20,23 @@ function Monitor() {
             >
               Your browser can&apos;t play this video.
             </video>
+          ) : FOUNDERS_PHOTOS.length > 0 ? (
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+              {FOUNDERS_PHOTOS.map((p) => (
+                <figure key={p.name} className="relative aspect-[4/5] overflow-hidden rounded-[4px]">
+                  <Image
+                    src={p.src}
+                    alt={`${p.name}, co-founder of M&G Telemarketing`}
+                    fill
+                    sizes="(min-width: 1024px) 280px, 45vw"
+                    className="object-cover object-top"
+                  />
+                  <figcaption className="plate-label absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgb(5_7_11/0.85),transparent)] px-3 pb-2 pt-8 text-[0.72rem] text-white">
+                    {p.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
               {/* Screen glass: faint scan lines and a warm bloom */}
@@ -43,7 +63,7 @@ function Monitor() {
       <div className="mt-3 flex items-center justify-between px-2">
         <span className="plate-label text-[0.7rem] text-[#c9d3e0]/80">Matt and Gino</span>
         <span className="flex gap-2" aria-hidden="true">
-          <span className="lamp" data-on={FOUNDERS_VIDEO ? 'green' : 'amber'} />
+          <span className="lamp" data-on={FOUNDERS_VIDEO || FOUNDERS_PHOTOS.length > 0 ? 'green' : 'amber'} />
           <span className="lamp" />
         </span>
       </div>

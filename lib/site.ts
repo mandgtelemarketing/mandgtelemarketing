@@ -21,6 +21,15 @@ export const SHOW_PORTAL_SECTION = false
  */
 export const FOUNDERS_VIDEO: { src: string; poster?: string } | null = null
 
+/**
+ * Founders headshots, shown in the founders frame until FOUNDERS_VIDEO is set.
+ * 4:5 portraits in /public/founders. An empty list brings back the "coming soon" card.
+ */
+export const FOUNDERS_PHOTOS: { name: string; src: string }[] = [
+  { name: 'Matt', src: '/founders/matt.jpg' },
+  { name: 'Gino', src: '/founders/gino.jpg' },
+]
+
 export const ORIGIN_STORY =
   'We created M&G Telemarketing after the rising cost of buying live call transfers became unsustainable for our own agencies. We wanted a more cost-effective, reliable way to generate our own live transfers, get more out of our lead spend, and focus on long-term growth. What started as a solution for our agencies became a way to help other agents do the same.'
 
@@ -45,8 +54,9 @@ export type Testimonial = {
 }
 
 /**
- * Client quotes, used with permission (customer reviews.docx, updated 2026-11-24).
- * M&G want to lead with David Bates, Rudy Surovick and Beau Vincent (Beau pending).
+ * Client quotes, used with permission. Lineup set by M&G on 2026-12-18:
+ * David Bates, Rudy Surovick, Beau Vincent, with Kevin O'Rourke as the fourth.
+ * Beau's quote is from his referral video. The first entry gets the large card.
  * To add one, append an entry. The layout wraps on its own.
  */
 export const TESTIMONIALS: Testimonial[] = [
@@ -62,16 +72,16 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'Best telemarketers I have used to date.',
   },
   {
+    name: 'Beau Vincent',
+    detail: 'Agent, OH',
+    quote:
+      "M&G is on a whole another level. I would highly recommend that you connect with them today because you will not regret it. We love their people. We love the quality of their transfers. And if you're looking to get your leads worked at a whole another level, connect with M&G Telemarketing.",
+  },
+  {
     name: "Kevin O'Rourke",
     detail: 'Oak Hill Insurance, GA',
     quote:
       "We were working with a different team that was not getting us the results we needed, so we brought in M&G, who immediately outperformed the previous group. Transfers to the agency increased with a higher level of intent. Matt and Gino come prepared with insight on what's working and what's not. On a scale of 1 to 10, I'd give them an 11!",
-  },
-  {
-    name: 'Hal Beimel',
-    detail: 'Allstate Agent, PA',
-    quote:
-      'Their telemarketers are professional and well trained. M&G is a great company to work with and they helped me reach my sales goals.',
   },
 ]
 
