@@ -32,9 +32,24 @@ export function Proof() {
                   <span className="plate-label text-[0.72rem] text-ivory-muted">Line {String(i + 1).padStart(2, '0')}</span>
                   <span className="lamp" data-on="green" aria-hidden="true" />
                 </div>
-                <blockquote className={`flex-1 px-6 pt-5 ${i === 0 ? 'text-lg leading-relaxed lg:text-[1.2rem]' : 'text-[1.05rem]'}`}>
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
+                <div className={`flex flex-1 flex-col gap-5 px-6 pt-5 ${t.video ? 'sm:flex-row sm:items-start' : ''}`}>
+                  {t.video && (
+                    <video
+                      className="aspect-[9/16] w-full max-w-[220px] shrink-0 self-center rounded-[4px] bg-black object-cover sm:self-start"
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={t.video.poster}
+                      aria-label={`${t.name} on working with M&G Telemarketing`}
+                    >
+                      <source src={t.video.src} type="video/mp4" />
+                      {t.video.captions && <track kind="captions" src={t.video.captions} srcLang="en" label="English" />}
+                    </video>
+                  )}
+                  <blockquote className={i === 0 ? 'text-lg leading-relaxed lg:text-[1.2rem]' : 'text-[1.05rem]'}>
+                    &ldquo;{t.quote}&rdquo;
+                  </blockquote>
+                </div>
                 <figcaption className="px-6 pb-6 pt-5">
                   <span className="block font-display text-lg font-extrabold uppercase">{t.name}</span>
                   <span className="text-sm text-ivory-muted">{t.detail}</span>

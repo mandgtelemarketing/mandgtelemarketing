@@ -51,6 +51,8 @@ export type Testimonial = {
   /** Agency or role, plus state. Shown under the name. */
   detail: string
   quote: string
+  /** Optional clip of the client saying it. Files live in public/testimonials. Portrait (9:16). */
+  video?: { src: string; poster: string; captions?: string }
 }
 
 /**
@@ -63,6 +65,11 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Beau Vincent',
     detail: 'Agent, OH',
+    video: {
+      src: '/testimonials/beau-vincent.mp4',
+      poster: '/testimonials/beau-vincent.jpg',
+      captions: '/testimonials/beau-vincent.vtt',
+    },
     quote:
       "M&G is on a whole another level. I would highly recommend that you connect with them today because you will not regret it. We love their people. We love the quality of their transfers. And if you're looking to get your leads worked at a whole another level, connect with M&G Telemarketing.",
   },
