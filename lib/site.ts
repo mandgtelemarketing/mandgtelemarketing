@@ -61,10 +61,10 @@ export type Testimonial = {
  */
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'David Bates',
-    detail: 'Agent, PA',
+    name: 'Beau Vincent',
+    detail: 'Agent, OH',
     quote:
-      'Our time with M&G has been very productive. Gino and Matt are great communicators, they stay in contact about the account and critical updates. As an owner I like the weekly updates to keep our numbers top of mind for a quick review of our week. Our Sales team has great rapport with our TMs and we have recently added a second TM. We have recently added more staff to partner with M&G as we continue to grow this outstanding partnership with them. Any questions I have get answered within a few hours and we have found this service to be one of our best producing ROI marketing strategies.',
+      "M&G is on a whole another level. I would highly recommend that you connect with them today because you will not regret it. We love their people. We love the quality of their transfers. And if you're looking to get your leads worked at a whole another level, connect with M&G Telemarketing.",
   },
   {
     name: 'Rudy Surovick',
@@ -72,16 +72,16 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'Best telemarketers I have used to date.',
   },
   {
-    name: 'Beau Vincent',
-    detail: 'Agent, OH',
-    quote:
-      "M&G is on a whole another level. I would highly recommend that you connect with them today because you will not regret it. We love their people. We love the quality of their transfers. And if you're looking to get your leads worked at a whole another level, connect with M&G Telemarketing.",
-  },
-  {
     name: "Kevin O'Rourke",
     detail: 'Oak Hill Insurance, GA',
     quote:
       "We were working with a different team that was not getting us the results we needed, so we brought in M&G, who immediately outperformed the previous group. Transfers to the agency increased with a higher level of intent. Matt and Gino come prepared with insight on what's working and what's not. On a scale of 1 to 10, I'd give them an 11!",
+  },
+  {
+    name: 'David Bates',
+    detail: 'Agent, PA',
+    quote:
+      'Our time with M&G has been very productive. Gino and Matt are great communicators, they stay in contact about the account and critical updates. As an owner I like the weekly updates to keep our numbers top of mind for a quick review of our week. Our Sales team has great rapport with our TMs and we have recently added a second TM. We have recently added more staff to partner with M&G as we continue to grow this outstanding partnership with them. Any questions I have get answered within a few hours and we have found this service to be one of our best producing ROI marketing strategies.',
   },
 ]
 
