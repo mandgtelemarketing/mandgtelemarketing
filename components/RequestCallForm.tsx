@@ -38,7 +38,8 @@ function Field({
   )
 }
 
-export function RequestCallForm() {
+/** `short` is the QR-code version: contact details only, for a phone in a conference hall. */
+export function RequestCallForm({ short = false }: { short?: boolean }) {
   const [state, formAction, pending] = useActionState<RequestCallState, FormData>(requestCall, {})
   const [clientErrors, setClientErrors] = useState<FieldErrors | null>(null)
   const errors = clientErrors ?? state.fieldErrors ?? {}
@@ -89,6 +90,7 @@ export function RequestCallForm() {
             ))}
           </select>
         </Field>
+        {!short && (
         <Field id="spend" label="Monthly lead spend" error={errors.spend}>
           <select id="spend" name="spend" defaultValue={values.spend ?? ''} className={input} {...a11y('spend')}>
             <option value="">Select a range</option>
@@ -99,8 +101,13 @@ export function RequestCallForm() {
             ))}
           </select>
         </Field>
+        )}
       </div>
 
+      {short && <input type="hidden" name="source" value="interested" />}
+
+      {!short && (
+      <>
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">Lead vendors you use</legend>
         <div className="flex flex-wrap gap-2">
@@ -144,9 +151,11 @@ export function RequestCallForm() {
           ))}
         </div>
       </fieldset>
+      </>
+      )}
 
       <Field id="notes" label="Anything we should know?" error={errors.notes}>
-        <textarea id="notes" name="notes" rows={4} defaultValue={values.notes ?? ''} className={input} {...a11y('notes')} />
+        <textarea id="notes" name="notes" rows={short ? 3 : 4} defaultValue={values.notes ?? ''} className={input} {...a11y('notes')} />
       </Field>
 
       {/* Honeypot: hidden from people and screen readers. */}
@@ -161,8 +170,8 @@ export function RequestCallForm() {
         </p>
       )}
 
-      <button type="submit" disabled={pending} className={buttonClass('primary', 'w-full sm:w-auto disabled:opacity-60')}>
-        {pending ? 'Sending...' : 'Request a Call'}
+      <button type="submit" disabled={pending} className={buttonClass('primary', short ? 'w-full disabled:opacity-60' : 'w-full sm:w-auto disabled:opacity-60')}>
+        {pending ? 'Sending...' : short ? 'Send My Info' : 'Request a Call'}
       </button>
       <p className="text-sm text-muted">Please don&apos;t include customer or policy details in this form.</p>
     </form>

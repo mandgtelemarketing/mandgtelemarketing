@@ -4,6 +4,9 @@ import { LEAD_SPEND, LEAD_VENDORS, SEATS, US_STATES } from './site'
 const spendValues = LEAD_SPEND.map((s) => s.value) as [string, ...string[]]
 const stateValues = [...US_STATES] as [string, ...string[]]
 
+/** Forms other than the main one. 'interested' is the short page behind the conference QR code. */
+export const FORM_SOURCES = ['interested'] as const
+
 /** Treats an empty or missing form value as "not given". */
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v == null || (typeof v === 'string' && v.trim() === '') ? undefined : v), schema.optional())
@@ -24,6 +27,8 @@ export const contactSchema = z.object({
   spend: optional(z.enum(spendValues)),
   seats: optional(z.enum(SEATS)),
   notes: optional(z.string().trim().max(2000, 'Keep notes under 2,000 characters.')),
+  /** Which form sent it. Missing means the main site form. */
+  source: optional(z.enum(FORM_SOURCES)),
 })
 
 export type ContactInput = z.infer<typeof contactSchema>
@@ -47,6 +52,7 @@ export function formDataToInput(fd: FormData) {
     spend: text('spend'),
     seats: text('seats'),
     notes: text('notes'),
+    source: text('source'),
   }
 }
 

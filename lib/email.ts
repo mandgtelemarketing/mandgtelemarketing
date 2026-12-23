@@ -28,7 +28,7 @@ export function notificationEmail(input: ContactInput, to: string): Mail {
     .filter(Boolean)
     .join(', ')
   const lines = [
-    'New call request from the website.',
+    input.source === 'interested' ? 'New lead from the Interested page (QR code).' : 'New call request from the website.',
     '',
     `Name: ${input.name}`,
     `Agency: ${input.agency}`,
@@ -47,7 +47,7 @@ export function notificationEmail(input: ContactInput, to: string): Mail {
   return {
     to,
     replyTo: input.email,
-    subject: oneLine(`Call request: ${input.name}, ${input.agency}`),
+    subject: oneLine(`${input.source === 'interested' ? 'Interested lead' : 'Call request'}: ${input.name}, ${input.agency}`),
     text: lines.join('\n'),
   }
 }
